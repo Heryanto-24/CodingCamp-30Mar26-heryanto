@@ -1,20 +1,52 @@
-:root {
+﻿:root {
     --primary-color: #008ece;
     --danger-color: #ff4d4d;
     --bg-color: #f4f7f6;
     --card-bg: #ffffff;
+    --text-color: #333333;
+    --border-color: #ddd;
+    --muted-color: #666;
+}
+
+body.dark {
+    --primary-color: #4db8ff;
+    --danger-color: #ff6b6b;
+    --bg-color: #1a1a2e;
+    --card-bg: #16213e;
+    --text-color: #e0e0e0;
+    --border-color: #444;
+    --muted-color: #aaa;
 }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--bg-color);
+    color: var(--text-color);
     margin: 0;
     padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-.container {
-    max-width: 900px;
-    margin: 0 auto;
+.container { max-width: 900px; margin: 0 auto; }
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.header-top h1 { margin: 0; font-size: 1.5rem; }
+
+.btn-theme {
+    padding: 8px 14px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.3s;
 }
 
 .balance-container {
@@ -26,10 +58,12 @@ body {
     margin-bottom: 20px;
 }
 
+.balance-container p { margin: 0; color: var(--muted-color); font-size: 0.85rem; }
+
 #total-balance {
     color: var(--primary-color);
     font-size: 2.5rem;
-    margin: 10px 0;
+    margin: 10px 0 0;
 }
 
 .form-section, .list-section, .chart-section {
@@ -40,22 +74,25 @@ body {
     margin-bottom: 20px;
 }
 
-.input-group {
-    margin-bottom: 15px;
-}
+.form-section h3, .list-section h3, .chart-section h3 { margin-top: 0; }
+
+.input-group { margin-bottom: 15px; }
 
 .input-group label {
     display: block;
     margin-bottom: 5px;
     font-weight: bold;
+    font-size: 0.9rem;
 }
 
 input, select {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
-    box-sizing: border-box; /* Penting agar padding tidak merusak lebar */
+    box-sizing: border-box;
+    background: var(--bg-color);
+    color: var(--text-color);
 }
 
 .btn-add {
@@ -69,10 +106,51 @@ input, select {
     font-weight: bold;
 }
 
+.custom-category {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.custom-category h4 { margin: 0 0 10px; font-size: 0.95rem; }
+
+.custom-category-row {
+    display: flex;
+    gap: 8px;
+}
+
+.custom-category-row input { flex: 1; }
+
+.btn-secondary {
+    padding: 10px 16px;
+    background: var(--card-bg);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.list-header h3 { margin: 0; }
+
+.list-header select {
+    width: auto;
+    padding: 6px 10px;
+    font-size: 0.85rem;
 }
 
 .scrollable-list {
@@ -80,6 +158,7 @@ input, select {
     overflow-y: auto;
     padding: 0;
     list-style: none;
+    margin: 0;
 }
 
 .transaction-item {
@@ -87,8 +166,10 @@ input, select {
     justify-content: space-between;
     align-items: center;
     padding: 10px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-color);
 }
+
+.transaction-item small { color: var(--muted-color); }
 
 .btn-delete {
     background: var(--danger-color);
@@ -97,11 +178,12 @@ input, select {
     padding: 5px 10px;
     border-radius: 4px;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
-/* Responsif untuk Mobile */
+.chart-container { position: relative; height: 280px; }
+
 @media (max-width: 600px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .header-top { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
